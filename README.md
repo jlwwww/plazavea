@@ -1,4 +1,4 @@
-# Plaza Vea · Inventario y atención al cliente
+# Plaza Vea - Inventario y atención al cliente
 
 Prototipo académico del Grupo 9. El primer módulo permite registrar productos, buscarlos por SKU, código de barras, nombre o categoría y consultar ubicación, stock y fecha de actualización.
 
