@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Registrar caso · Plaza Vea</title><link rel="stylesheet" href="/estilos.css"></head>
+<body><header><b>Plaza Vea <small>Atención al cliente</small></b><form method="post" th:action="@{/logout}"><button class="link">Salir</button></form></header>
+<main><nav><a href="/atencion">← Casos de atención</a></nav><h1>Registrar caso</h1>
+<form class="panel ficha" method="post" th:action="@{/atencion/nuevo}" th:object="${alta}">
+<p role="alert" class="error" th:if="${error}" th:text="${error}"></p>
+<input type="hidden" th:field="*{operacion}">
+<label>Tipo de caso<select required th:field="*{tipo}"><option value="">Selecciona un tipo</option><option value="CONSULTA">Consulta</option><option value="SOLICITUD">Solicitud</option><option value="RECLAMO">Reclamo</option></select></label>
+<small class="error" th:if="${#fields.hasErrors('tipo')}">Selecciona un tipo de caso válido.</small>
+<label>Nombre del cliente (opcional)<input maxlength="100" th:field="*{nombre}"></label>
+<small class="error" th:if="${#fields.hasErrors('nombre')}">El nombre admite hasta 100 caracteres.</small>
+<label>Contacto del cliente (opcional)<input maxlength="60" th:field="*{contacto}"></label>
+<small class="error" th:if="${#fields.hasErrors('contacto')}">El contacto admite hasta 60 caracteres.</small>
+<label>Descripción<textarea rows="4" required maxlength="500" th:field="*{descripcion}"></textarea></label>
+<small class="error" th:if="${#fields.hasErrors('descripcion')}">Escribe una descripción de hasta 500 caracteres.</small>
+<button>Registrar caso</button></form></main></body></html>

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Catálogo · Plaza Vea</title><link rel="stylesheet" href="/estilos.css"></head>
+<body><header><b>Plaza Vea <small>Inventario</small></b><form method="post" th:action="@{/logout}"><button class="link">Salir</button></form></header><main><nav><span>Catálogo</span><a th:if="${puedeRegistrar}" href="/productos/nuevo">Registrar producto</a></nav>
+<a th:if="${puedeRegistrar}" href="/inventario/alertas">Alertas de stock mínimo</a>
+<a th:if="${puedeRegistrar}" href="/inventario/reposiciones">Solicitudes de reposición</a>
+<h1>Catálogo de productos</h1>
+<p class="mensaje" th:if="${modoDemo}">Modo demostración · datos ficticios. <a href="/?q=DEMO">Ver productos de prueba</a></p>
+<p th:if="${puedeRegistrar or puedeConsultarCasos}"><a href="/reportes">Reportes</a></p>
+<p th:if="${puedeConsultarCasos}"><a href="/atencion">Atención al cliente</a></p>
+<p th:if="${puedeConsultarCaja}"><a href="/caja">Consultar precio en caja</a></p>
+<p class="mensaje" role="status" th:if="${mensaje}" th:text="${mensaje}"></p>
+<form class="panel" action="/" method="get"><label for="q">Buscar por SKU, código de barras, nombre o categoría</label>
+<div class="busqueda"><input id="q" name="q" type="search" required th:value="${q}"><button>Buscar</button></div></form>
+<p th:if="${q != null and #strings.isEmpty(#strings.trim(q))}">Ingresa un criterio de búsqueda.</p>
+<section th:if="${productos != null}"><h2>Resultados</h2><p th:if="${productos.empty}">Producto no encontrado.</p>
+<ul><li th:each="p : ${productos}"><div><a th:href="@{/productos/{id}(id=${p.id_producto})}" th:text="${p.nombre}"></a><small th:text="|${p.codigo_sku} · ${p.categoria}|"></small></div><strong th:text="|S/ ${p.precio}|"></strong></li></ul></section></main></body></html>

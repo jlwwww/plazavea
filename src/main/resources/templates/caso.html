@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seguimiento del caso · Plaza Vea</title><link rel="stylesheet" href="/estilos.css"></head>
+<body><header><b>Plaza Vea <small>Atención al cliente</small></b><form method="post" th:action="@{/logout}"><button class="link">Salir</button></form></header>
+<main><nav><a href="/atencion">← Casos de atención</a></nav><h1 th:text="|Caso #${s.id_solicitud}|"></h1>
+<p role="status" class="mensaje" th:if="${mensaje}" th:text="${mensaje}"></p><p role="alert" class="error" th:if="${error}" th:text="${error}"></p>
+<dl class="panel"><dt>Tipo de caso</dt><dd th:text="${s.tipo}"></dd>
+<dt>Estado actual</dt><dd th:text="${#strings.replace(s.estado,'_',' ')}"></dd>
+<dt>Descripción</dt><dd class="texto-caso" th:text="${s.descripcion}"></dd><dt>Cliente</dt><dd th:text="${s.nombre_cliente ?: 'Sin registrar'}"></dd>
+<dt>Contacto</dt><dd th:text="${s.contacto_cliente ?: 'Sin registrar'}"></dd><dt>Registro</dt>
+<dd th:text="|${s.fecha_registro} · ${s.nombre_usuario}|"></dd></dl>
+<section th:if="${!opciones.empty}"><h2>Agregar seguimiento</h2>
+<form class="panel ficha" method="post" th:action="@{/atencion/{id}/seguimiento(id=${s.id_solicitud})}">
+<input type="hidden" name="anterior" th:value="${s.estado}"><input type="hidden" name="operacion" th:value="${operacion}">
+<label>Estado<select name="destino"><option th:each="e : ${opciones}" th:value="${e.name()}" th:text="${#strings.replace(e.name(),'_',' ')}"></option></select></label>
+<label>Observación<textarea name="comentario" rows="3" maxlength="255" th:text="${nota}"></textarea></label>
+<small>Para agregar una nota, conserva el estado actual y escribe la observación.</small><button>Guardar seguimiento</button></form></section>
+<h2>Historial del caso</h2><ol><li th:each="h : ${historial}"><div><strong th:text="${#strings.replace(h.estado,'_',' ')}"></strong>
+<p class="texto-caso" th:if="${h.comentario != null}" th:text="${h.comentario}"></p><small th:text="|${h.fecha_hora} · ${h.nombre_usuario}|"></small></div></li></ol></main></body></html>

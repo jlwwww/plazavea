@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seguimiento de reposición · Plaza Vea</title><link rel="stylesheet" href="/estilos.css"></head>
+<body><header><b>Plaza Vea <small>Inventario</small></b><form method="post" th:action="@{/logout}"><button class="link">Salir</button></form></header>
+<main><nav><a href="/inventario/reposiciones">← Solicitudes</a><a th:href="@{/inventario/{id}(id=${s.id_producto})}">Ver inventario</a></nav>
+<h1 th:text="|Solicitud #${s.id_reposicion}|"></h1>
+<p role="status" class="mensaje" th:if="${mensaje}" th:text="${mensaje}"></p>
+<p role="alert" class="error" th:if="${error}" th:text="${error}"></p>
+<dl class="panel"><dt>Producto</dt><dd th:text="|${s.nombre} · ${s.codigo_sku}|"></dd>
+<dt>Unidades solicitadas</dt><dd th:text="${s.cantidad_solicitada}"></dd>
+<dt>Estado actual</dt><dd th:text="${#strings.replace(s.estado,'_',' ')}"></dd>
+<dt>Solicitante</dt><dd th:text="|${s.nombre_usuario} · ${s.fecha_solicitud}|"></dd>
+<dt th:if="${s.observaciones != null and !s.observaciones.empty}">Observaciones</dt><dd th:text="${s.observaciones}"></dd></dl>
+<form class="panel ficha" method="post" th:if="${!siguientes.empty}" th:action="@{/inventario/reposiciones/{id}/estado(id=${s.id_reposicion})}">
+<input type="hidden" name="anterior" th:value="${s.estado}">
+<label>Cambiar estado<select name="destino" required><option value="">Selecciona un estado</option>
+<option th:each="e : ${siguientes}" th:value="${e.name()}" th:text="${#strings.replace(e.name(),'_',' ')}"></option></select></label>
+<small>Al recibir la mercadería, registra las unidades recibidas como entrada en inventario.</small><button>Guardar estado</button></form>
+<h2>Historial</h2><ol><li th:each="h : ${historial}"><strong th:text="${#strings.replace(h.estado,'_',' ')}"></strong>
+<span th:text="|${h.fecha_hora} · ${h.nombre_usuario}|"></span></li></ol></main></body></html>

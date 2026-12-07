@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Casos de atención · Plaza Vea</title><link rel="stylesheet" href="/estilos.css"></head>
+<body><header><b>Plaza Vea <small>Atención al cliente</small></b><form method="post" th:action="@{/logout}"><button class="link">Salir</button></form></header>
+<main><nav><a href="/">← Catálogo</a><a th:if="${puedeCrear}" href="/atencion/nuevo">Registrar caso</a></nav>
+<h1>Atención al cliente</h1>
+<form class="panel" action="/atencion"><label for="codigo">Código del caso</label><div class="busqueda">
+<input id="codigo" type="number" min="1" max="2147483647" required name="codigo" th:value="${codigo}"><button>Buscar</button></div></form>
+<h2 th:text="${codigo == null ? 'Últimos casos' : 'Resultado de búsqueda'}"></h2>
+<p th:if="${casos.empty}" th:text="${codigo == null ? 'Aún no hay casos registrados.' : 'No se encontró un caso con ese código.'}"></p>
+<ul><li th:each="s : ${casos}"><div><a th:href="@{/atencion/{id}(id=${s.id_solicitud})}" th:text="|#${s.id_solicitud} · ${s.tipo}|"></a>
+<small th:text="${s.fecha_registro}"></small></div><strong th:text="${#strings.replace(s.estado,'_',' ')}"></strong></li></ul>
+<a th:if="${codigo != null}" href="/atencion">Ver últimos casos</a></main></body></html>

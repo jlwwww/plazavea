@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Solicitudes de reposición · Plaza Vea</title><link rel="stylesheet" href="/estilos.css"></head>
+<body><header><b>Plaza Vea <small>Inventario</small></b><form method="post" th:action="@{/logout}"><button class="link">Salir</button></form></header>
+<main><nav><a href="/">← Catálogo</a><a href="/inventario/alertas">Ver alertas</a></nav>
+<h1>Solicitudes de reposición</h1>
+<p th:if="${solicitudes.empty}">Aún no hay solicitudes registradas.</p>
+<ul><li th:each="s : ${solicitudes}"><div>
+<a th:href="@{/inventario/reposiciones/{id}(id=${s.id_reposicion})}" th:text="|#${s.id_reposicion} · ${s.nombre}|"></a>
+<small th:text="|${s.codigo_sku} · ${s.cantidad_solicitada} unidades · ${s.fecha_solicitud}|"></small></div>
+<strong th:text="${#strings.replace(s.estado,'_',' ')}"></strong></li></ul></main></body></html>

@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Detalle del producto · Plaza Vea</title><link rel="stylesheet" href="/estilos.css"></head>
+<body><header><b>Plaza Vea <small>Inventario</small></b><form method="post" th:action="@{/logout}"><button class="link">Salir</button></form></header><main><nav><a href="/">← Catálogo</a></nav><small th:text="${p.codigo_sku}"></small><h1 th:text="${p.nombre}"></h1>
+<p th:if="${puedeRegistrar}"><a th:href="@{/inventario/{id}(id=${p.id_producto})}">Gestionar inventario</a></p>
+<dl class="panel"><dt>Categoría</dt><dd th:text="${p.categoria}"></dd>
+<dt>Descripción</dt><dd th:text="${#strings.isEmpty(p.descripcion) ? 'Sin descripción' : p.descripcion}"></dd>
+<dt>Precio</dt><dd th:text="${'S/ ' + p.precio}"></dd>
+<dt>Ubicación</dt><dd th:text="${#strings.isEmpty(p.ubicacion) ? 'Ubicación no registrada' : p.ubicacion}"></dd>
+<dt>Stock</dt><dd th:text="${p.stock_actual == null ? 'Disponibilidad sin confirmar' : p.stock_actual + ' unidades'}"></dd>
+<dt>Última actualización</dt><dd th:text="${p.fecha_actualizacion ?: 'Sin registro'}"></dd></dl></main></body></html>

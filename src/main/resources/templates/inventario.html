@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gestionar inventario · Plaza Vea</title><link rel="stylesheet" href="/estilos.css"></head>
+<body><header><b>Plaza Vea <small>Inventario</small></b><form method="post" th:action="@{/logout}"><button class="link">Salir</button></form></header>
+<main><nav><a th:href="@{/productos/{id}(id=${id})}">← Ficha del producto</a><a href="/inventario/alertas">Ver alertas</a></nav>
+<small th:text="${p.codigo_sku}"></small><h1 th:text="${p.nombre}"></h1>
+<p role="status" class="mensaje" th:if="${mensaje}" th:text="${mensaje}"></p>
+<p role="alert" class="error" th:if="${error}" th:text="${error}"></p>
+<div class="panel"><strong th:text="${p.stock_actual == null ? 'Disponibilidad sin confirmar' : 'Stock actual · ' + p.stock_actual + ' unidades'}"></strong>
+<p th:if="${p.stock_minimo == null}">Falta configurar el stock mínimo para activar las alertas.</p>
+<p th:if="${p.stock_minimo != null}" th:text="|Stock mínimo · ${p.stock_minimo} unidades|"></p>
+<p class="error" th:if="${p.stock_minimo != null and p.stock_actual <= p.stock_minimo}">Alerta abierta por stock mínimo.</p></div>
+<section id="reposicion" th:if="${abierta != null or (p.stock_actual != null and (p.stock_actual == 0 or (p.stock_minimo != null and p.stock_actual <= p.stock_minimo)))}">
+<h2>Reposición</h2>
+<a th:if="${abierta != null}" th:href="@{/inventario/reposiciones/{id}(id=${abierta})}" th:text="|Consultar solicitud abierta #${abierta}|"></a>
+<form th:if="${abierta == null}" method="post" class="panel ficha" th:action="@{/inventario/{id}/reposiciones(id=${id})}">
+<input type="hidden" name="operacion" th:value="${operacion}">
+<label>Unidades solicitadas<input type="number" name="cantidad" required min="1" max="2147483647" step="1"></label>
+<label>Observaciones (opcional)<input name="observaciones" maxlength="255"></label>
+<button>Registrar reposición</button></form></section>
+<h2>Registrar movimiento</h2>
+<form class="panel ficha" method="post" th:action="@{/inventario/{id}/movimientos(id=${id})}">
+<input type="hidden" name="operacion" th:value="${operacion}">
+<label>Tipo de movimiento<select name="tipo" required><option value="ENTRADA">Entrada</option><option value="SALIDA">Salida</option><option value="AJUSTE">Ajuste por conteo físico</option></select></label>
+<label>Cantidad en unidades<input type="number" name="cantidad" min="0" max="2147483647" step="1" required aria-describedby="ayuda"></label>
+<small id="ayuda">Para un ajuste, ingresa el total contado. Un conteo de cero deja el stock en cero.</small>
+<label>Motivo<input name="motivo" required maxlength="150"></label><button>Registrar movimiento</button></form>
+<h2>Stock mínimo</h2><p th:if="${p.stock_actual == null}">Registra una entrada o un conteo inicial para configurar el mínimo.</p>
+<form th:if="${p.stock_actual != null}" class="panel ficha" method="post" th:action="@{/inventario/{id}/minimo(id=${id})}">
+<label>Nivel mínimo en unidades<input type="number" name="minimo" min="0" max="2147483647" step="1" required th:value="${p.stock_minimo}"></label><button>Guardar mínimo</button></form>
+<h2>Historial de movimientos</h2><p th:if="${movimientos.empty}">Sin movimientos registrados.</p>
+<ul><li th:each="m : ${movimientos}"><div><strong th:text="|${m.tipo} · ${m.cantidad} unidades|"></strong>
+<p th:text="${m.motivo}"></p><small th:text="|${m.fecha_hora} · ${m.nombre_usuario}|"></small>
+<small th:text="|Stock: ${m.stock_anterior ?: 'sin registro'} → ${m.stock_resultante}|"></small></div></li></ul></main></body></html>

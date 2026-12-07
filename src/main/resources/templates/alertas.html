@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alertas de stock mínimo · Plaza Vea</title><link rel="stylesheet" href="/estilos.css"></head>
+<body><header><b>Plaza Vea <small>Inventario</small></b><form method="post" th:action="@{/logout}"><button class="link">Salir</button></form></header>
+<main><nav><a href="/">← Catálogo</a></nav><h1>Alertas de stock mínimo</h1>
+<p th:if="${alertas.empty}">No hay alertas abiertas.</p>
+<ul><li th:each="a : ${alertas}"><div><a th:href="@{/inventario/{id}(id=${a.id_producto})}" th:text="${a.nombre}"></a>
+<small th:text="|${a.codigo_sku} · Abierta el ${a.fecha_generacion}|"></small>
+<span th:text="|Stock actual: ${a.stock_registrado} · Mínimo: ${a.minimo_configurado}|"></span>
+<a th:href="@{|/inventario/${a.id_producto}#reposicion|}">Gestionar reposición</a></div></li></ul></main></body></html>

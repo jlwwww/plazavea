@@ -1,0 +1,22 @@
+* { box-sizing: border-box; }
+textarea { display:block; width:100%; margin-top:.3rem; padding:.65rem; border:1px solid #8b8580; border-radius:.35rem; font:inherit; resize:vertical; }
+.texto-caso { white-space:pre-wrap; overflow-wrap:anywhere; }
+.filtros-reporte { display:grid; grid-template-columns:repeat(auto-fit,minmax(10rem,1fr)); align-items:end; gap:.75rem; }
+.tabla-reporte { overflow-x:auto; margin-top:1rem; }
+.tabla-reporte table { width:100%; border-collapse:collapse; background:white; }
+.tabla-reporte th,.tabla-reporte td { text-align:left; padding:.65rem; border-bottom:1px solid #d9d6cf; }
+.tabla-reporte th { background:#edeae3; }
+body { margin:0; background:#f6f5f1; color:#252423; font:1rem/1.5 system-ui,sans-serif; }
+header { background:#9e182c; color:white; display:flex; justify-content:space-between; align-items:center; padding:1rem max(5%,calc((100vw - 52rem)/2)); }
+header b { font-size:1.4rem; } header small { display:inline; margin-left:.6rem; color:white; font-weight:400; }
+main { max-width:54rem; margin:auto; padding:2rem 1rem 4rem; }
+nav, li, .busqueda { display:flex; justify-content:space-between; align-items:center; gap:.75rem; }
+nav { margin-bottom:2rem; } h1 { font-size:clamp(2rem,5vw,3rem); line-height:1.1; }
+a { color:#94213a; } .panel, li { padding:1.25rem; background:white; border:1px solid #d9d6cf; border-radius:.6rem; }
+input,select,button { font:inherit; border-radius:.35rem; padding:.65rem; }
+input,select { border:1px solid #8b8580; width:100%; background:white; margin-top:.3rem; }
+button { cursor:pointer; background:#94213a; color:white; border:0; padding-inline:1.2rem; } .link { background:transparent; text-decoration:underline; }
+label, small { display:block; } small,dt { color:#645c57; }
+.ficha { display:grid; gap:1rem; max-width:38rem; } ul { list-style:none; padding:0; } li { margin-bottom:.5rem; }
+dt { font-size:.9rem; } dd { margin:0 0 1rem; font-weight:600; } .error { color:#8d1326; } .mensaje { color:#215a39; }
+@media(max-width:32rem) { .busqueda { flex-direction:column; align-items:stretch; } }

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Consulta en caja · Plaza Vea</title><link rel="stylesheet" href="/estilos.css"></head>
+<body><header><b>Plaza Vea <small>Caja</small></b><form method="post" th:action="@{/logout}"><button class="link">Salir</button></form></header>
+<main><nav><a href="/">← Catálogo</a></nav><h1>Consulta en caja</h1>
+<form class="panel" action="/caja"><label for="codigo">Escanea o ingresa el código de barras o SKU</label>
+<div class="busqueda"><input id="codigo" name="codigo" autofocus required th:value="${codigo}"><button>Consultar</button></div></form>
+<details th:attr="open=${productos != null ? 'open' : null}"><summary>Búsqueda manual</summary>
+<form class="panel" action="/caja"><label for="q">Nombre o SKU del producto</label>
+<div class="busqueda"><input id="q" type="search" name="q" required th:value="${q}"><button>Buscar</button></div></form></details>
+<section th:if="${productos != null}"><h2>Resultados</h2>
+<p th:if="${productos.empty}" role="status">Producto no encontrado. Intenta la búsqueda por nombre o SKU.</p>
+<ul><li th:each="p : ${productos}"><a th:href="@{/caja/{id}(id=${p.id_producto})}" th:text="${p.nombre}"></a><small th:text="${p.codigo_sku}"></small></li></ul></section>
+<section th:if="${f != null}"><h2 th:text="${f.nombre}"></h2><small th:text="|SKU · ${f.sku}|"></small>
+<dl class="panel"><dt>Descripción</dt><dd th:text="${#strings.isEmpty(f.descripcion) ? 'Sin descripción registrada' : f.descripcion}"></dd>
+<dt>Precio registrado</dt><dd th:text="${f.precioRegistrado == null ? 'Sin registro' : 'S/ ' + f.precioRegistrado}"></dd>
+<dt>Precio aplicable en caja</dt><dd th:if="${f.incidencia == null}"><strong th:text="|S/ ${f.precioAplicable}|"></strong></dd>
+<dd th:if="${f.incidencia != null}" role="alert" class="error"><strong>Precio pendiente de verificación.</strong> <span th:text="${f.incidencia}"></span></dd></dl>
+<h2>Promociones vigentes</h2><small th:text="|Consulta al ${fecha} (Perú)|"></small>
+<p th:if="${f.promociones.empty}">No se encontró una promoción vigente.</p>
+<ul><li th:each="oferta : ${f.promociones}"><div><strong th:text="${oferta.descripcion}"></strong>
+<small th:text="|Del ${oferta.inicio} al ${oferta.fin}|"></small></div><span th:text="|S/ ${oferta.precio}|"></span></li></ul>
+</section></main></body></html>

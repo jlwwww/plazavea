@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reportes · Plaza Vea</title><link rel="stylesheet" href="/estilos.css"></head>
+<body><header><b>Plaza Vea <small>Reportes</small></b><form method="post" th:action="@{/logout}"><button class="link">Salir</button></form></header>
+<main><nav><a href="/">← Catálogo</a></nav><h1>Reportes</h1>
+<form class="panel filtros-reporte" action="/reportes" method="get">
+<label>Reporte<select name="tipo"><option th:each="t : ${tipos}" th:value="${t.name()}" th:text="${t.titulo}" th:selected="${t == tipo}"></option></select></label>
+<label>Desde<input type="date" name="desde" required th:value="${desde}"></label>
+<label>Hasta<input type="date" name="hasta" required th:value="${hasta}"></label><button>Generar reporte</button></form>
+<p class="error" role="alert" th:if="${error}" th:text="${error}"></p>
+<section th:if="${filas != null}"><h2 th:text="${tipo.titulo}"></h2>
+<p th:text="|${tipo.unidad}: ${filas.size()}|"></p>
+<small th:if="${tipo.name() == 'STOCK'}">Incluye productos con una alerta abierta durante el período. Para alertas antiguas ya atendidas sin fecha de cierre, solo se conoce el día de apertura.</small>
+<p th:if="${filas.empty}">No hay registros para el período seleccionado.</p>
+<div class="tabla-reporte" th:if="${!filas.empty}"><table><thead><tr><th scope="col" th:each="c : ${tipo.columnas}" th:text="${c}"></th></tr></thead>
+<tbody><tr th:each="fila : ${filas}"><td th:each="valor : ${fila}" th:text="${valor}"></td></tr></tbody></table></div></section>
+</main></body></html>

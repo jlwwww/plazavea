@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Registrar producto · Plaza Vea</title><link rel="stylesheet" href="/estilos.css"></head>
+<body><header><b>Plaza Vea <small>Inventario</small></b><form method="post" th:action="@{/logout}"><button class="link">Salir</button></form></header><main><nav><a href="/">← Catálogo</a></nav><h1>Registrar producto</h1>
+<form class="panel ficha" th:action="@{/productos/nuevo}" method="post" th:object="${alta}">
+<div class="error" role="alert" th:if="${#fields.hasErrors('*')}"><strong>Revisa los datos del producto.</strong>
+<p th:each="e : ${#fields.detailedErrors()}" th:text="|${e.fieldName} · ${e.message}|"></p></div>
+<label>SKU<input required maxlength="30" th:field="*{sku}"></label>
+<label>Nombre<input required maxlength="100" th:field="*{nombre}"></label>
+<label>Código de barras<input maxlength="20" th:field="*{barras}"></label>
+<label>Categoría<select required th:field="*{categoria}"><option value="">Selecciona una categoría</option><option th:each="c : ${categorias}" th:value="${c.id_categoria}" th:text="${c.nombre}"></option></select></label>
+<label>Precio en soles<input type="number" required min="0" max="99999999.99" step="0.01" th:field="*{precio}"></label>
+<label>Ubicación<input maxlength="60" th:field="*{ubicacion}"></label>
+<label>Descripción<input maxlength="255" th:field="*{descripcion}"></label>
+<button>Guardar producto</button></form></main></body></html>
